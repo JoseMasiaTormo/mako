@@ -15,7 +15,7 @@ Para cualquier duda o solicitud sobre privacidad puedes escribir a **josemasia20
 - Si lo activas, Mako **lee** tus pasos de **Health Connect**. Esos datos no salen de tu dispositivo ni se comparten con nadie.
 - Ahora mismo Mako no te pide crear una cuenta ni te pide tu nombre, tu email o tu ubicación.
 - Cuando usas las funciones de inteligencia artificial, el texto que escribes o la foto de la etiqueta se envían a nuestro servidor y de ahí a **Google Gemini** para analizarlos. No guardamos ese contenido.
-- Si llegas al límite diario de análisis con IA, puedes ver **de forma voluntaria** un anuncio de **Google AdMob** para conseguir más. Solo entonces se cargan anuncios.
+- Mako muestra anuncios de **Google AdMob**: una tarjeta de anuncio debajo del desglose de cada comida y, si llegas al límite diario de análisis, un anuncio **voluntario** para conseguir más. Lo que comes no se envía a AdMob.
 - No vendemos tus datos ni los usamos nosotros para publicidad.
 
 ## Datos que se guardan en tu dispositivo
@@ -72,11 +72,16 @@ En el modo Automático puedes pulsar el micrófono para decir lo que has comido 
 
 El audio **no se envía a nuestro servidor ni se guarda**: Mako solo recibe el texto reconocido, que aparece en el cuadro para que lo revises. Ese texto solo sale de tu dispositivo si después pulsas _Analizar_, igual que si lo hubieras escrito (apartado 1).
 
-### 6. Anuncios bonificados (Google AdMob)
+### 6. Anuncios (Google AdMob)
 
-Mako no muestra anuncios mientras usas la app. Solo si te quedas sin análisis con IA del día y pulsas _Ver un anuncio_, se carga un anuncio de **Google AdMob** que, si lo ves entero, te da más análisis.
+Mako muestra anuncios de **Google AdMob** en dos sitios:
 
-- La primera vez que pulsas el botón, si estás en el Espacio Económico Europeo o el Reino Unido, Google te muestra un aviso para que elijas si aceptas anuncios personalizados. Puedes cambiar tu elección después con el enlace _Privacidad de los anuncios_, debajo del botón.
+- **Tarjeta de anuncio**: cuando ves el desglose de una comida (analizada con IA, escaneada o de _Mis productos_), debajo de los ingredientes puede salir una tarjeta marcada como _Anuncio_. No interrumpe nada y puedes ignorarla.
+- **Anuncios bonificados**: si te quedas sin análisis con IA del día y pulsas _Ver un anuncio_, se carga un anuncio que, si lo ves entero, te da más análisis.
+
+Para elegir los anuncios **no se envía a AdMob lo que escribes, lo que comes, tus objetivos, tus datos físicos ni tus pasos**.
+
+- La primera vez que pulsas _Analizar_, escaneas un código o pulsas _Ver un anuncio_, si estás en el Espacio Económico Europeo o el Reino Unido, Google te muestra un aviso para que elijas si aceptas anuncios personalizados. Puedes cambiar tu elección después con el enlace _Privacidad de los anuncios_, debajo del botón de _Ver un anuncio_.
 - Para mostrar y medir el anuncio, AdMob recoge datos del dispositivo como el **identificador de publicidad de Android**, la dirección IP, el modelo del dispositivo e información sobre la interacción con el anuncio. Si no aceptas los anuncios personalizados, se muestran anuncios no personalizados. Consulta [cómo usa Google la información de las apps que usan sus servicios](https://policies.google.com/technologies/partner-sites).
 - Para darte los análisis extra, Google avisa a nuestro servidor de que has visto el anuncio. En ese aviso viaja el **identificador aleatorio de instalación** de Mako (el mismo que se usa para el límite diario), y guardamos el identificador de la transacción del anuncio para no contarlo dos veces.
 
@@ -109,7 +114,7 @@ Tratamos los datos descritos únicamente para:
 - Ofrecerte las funciones de análisis con inteligencia artificial que solicitas (ejecución del servicio que pides).
 - Limitar el uso diario y proteger el servicio frente a abusos (interés legítimo).
 - Detectar y corregir errores técnicos (interés legítimo).
-- Darte análisis extra cuando ves un anuncio bonificado (ejecución del servicio que pides). Los anuncios personalizados solo se muestran con tu consentimiento.
+- Mostrar anuncios con los que se financia la app (interés legítimo) y darte análisis extra cuando ves un anuncio bonificado (ejecución del servicio que pides). Los anuncios personalizados solo se muestran con tu consentimiento.
 - Mostrarte tus pasos y lo que gastas andando, solo dentro de tu móvil (tu consentimiento, al darle permiso en Health Connect).
 
 ## Con quién se comparten los datos
@@ -122,11 +127,11 @@ Solo con los proveedores necesarios para que la app funcione, y únicamente con 
 | Google (Gemini API) | Analizar comidas y etiquetas | Texto de la comida o foto de la etiqueta            |
 | Open Food Facts     | Buscar productos envasados   | Código de barras o nombre del producto, IP          |
 | Google (reconocimiento de voz del móvil) | Pasar el dictado a texto | Audio de lo que dices mientras dictas |
-| Google (AdMob)      | Mostrar anuncios bonificados que tú pides | Identificador de publicidad, IP, datos del dispositivo e interacción con el anuncio; identificador aleatorio de instalación al dar la recompensa |
+| Google (AdMob)      | Mostrar la tarjeta de anuncio y los anuncios bonificados que tú pides | Identificador de publicidad, IP, datos del dispositivo e interacción con el anuncio; identificador aleatorio de instalación al dar la recompensa |
 
 Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo, con las garantías previstas en sus propias políticas (como las cláusulas contractuales tipo de la Comisión Europea).
 
-No vendemos tus datos. Fuera de los anuncios bonificados que tú decides ver (apartado 6), no compartimos datos con terceros con fines publicitarios.
+No vendemos tus datos. Fuera de los anuncios de AdMob (apartado 6), no compartimos datos con terceros con fines publicitarios.
 
 ## Seguridad
 
