@@ -2,7 +2,7 @@
   "expo": {
     "name": "Mako",
     "slug": "mako",
-    "version": "1.7.0",
+    "version": "1.8.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -20,7 +20,8 @@
         "android.permission.CAMERA",
         "android.permission.POST_NOTIFICATIONS",
         "android.permission.RECORD_AUDIO",
-        "com.google.android.gms.permission.AD_ID"
+        "com.google.android.gms.permission.AD_ID",
+        "android.permission.health.READ_STEPS"
       ]
     },
     "web": {
@@ -43,6 +44,7 @@
         }
       ],
       "./plugins/withOptionalScreenFeatures",
+      ["./plugins/withHealthConnect", { "privacyUrl": "https://github.com/JoseMasiaTormo/mako/blob/main/privacy.md" }],
       [
         "expo-speech-recognition",
         {
@@ -63,6 +65,7 @@
         "expo-build-properties",
         {
           "android": {
+            "minSdkVersion": 26,
             "extraProguardRules": "-keep class com.google.android.gms.internal.consent_sdk.** { *; }\n-keep class * extends androidx.room.RoomDatabase { <init>(); }\n-keep class androidx.work.impl.** { *; }\n-keep class androidx.room.** { *; }"
           }
         }

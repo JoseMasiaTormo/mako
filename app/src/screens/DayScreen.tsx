@@ -17,9 +17,7 @@ import {
   getIngredientes,
   Ingrediente,
   getMealsByDate,
-  getModoObjetivos,
   getPerfil,
-  ModoObjetivos,
   getWaterByDate,
   MAX_FAVORITAS,
   getSettings,
@@ -27,9 +25,6 @@ import {
   Meal,
   NewMeal,
   removeLastWater,
-  saveGoals,
-  savePerfil,
-  setModoObjetivos,
   setGlassMl,
   setSettings,
   sumTotals,
@@ -37,20 +32,37 @@ import {
   updateMealGrams,
 } from "../db";
 import { addDays, labelFor, todayKey } from "../utils/date";
-import { getRemindersEnabled, initReminders, setRemindersEnabled, syncReminders, TipoRecordatorio } from "../reminders";
+import { initReminders, syncReminders } from "../reminders";
 import TotalsCard from "../components/TotalsCard";
 import MealItem from "../components/MealItem";
 import AddMealModal from "../components/AddMealModal";
-import GoalsModal, { GuardarObjetivos } from "../components/GoalsModal";
 import type { Perfil } from "../utils/objetivos";
 import EditGramsModal from "../components/EditGramsModal";
 import Logo from "../components/Logo";
 import WaterCard from "../components/WaterCard";
+import PasosCard from "../components/PasosCard";
+import { usePasos } from "../hooks/usePasos";
+import {
+  ALTURA_DEFECTO,
+  getObjetivoPasos,
+  getSumarKcalPasos,
+  kcalDePasos,
+  OBJETIVO_PASOS_DEFECTO,
+  PESO_DEFECTO,
+} from "../pasos";
 import NovedadesModal from "../components/NovedadesModal";
 import { getNovedadesPendientes, marcarNovedadesVistas, Novedad } from "../novedades";
 import { Colors, useTheme, useThemedStyles } from "../theme";
 
-export default function DayScreen() {
+type Props = {
+  /** Si es la pestaña visible: al volver a ella se recargan objetivos y pasos. */
+  activo: boolean;
+  onIrAPasos: () => void;
+  /** Lleva a la pestaña Objetivos con el editor abierto. */
+  onEditarObjetivos: () => void;
+};
+
+export default function DayScreen({ activo, onIrAPasos, onEditarObjetivos }: Props) {
   const styles = useThemedStyles(makeStyles);
   const { mode, toggleTheme } = useTheme();
   const db = useSQLiteContext();
@@ -62,11 +74,10 @@ export default function DayScreen() {
   const [glassMl, setGlassMlState] = useState(DEFAULT_GLASS_ML);
   const [goals, setGoals] = useState<Goals | null>(null);
   const [perfil, setPerfil] = useState<Perfil | null>(null);
-  const [modoObjetivos, setModoObjetivosState] = useState<ModoObjetivos>("manual");
+  const [objetivoPasos, setObjetivoPasos] = useState(OBJETIVO_PASOS_DEFECTO);
+  const [sumarPasos, setSumarPasos] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
-  const [goalsVisible, setGoalsVisible] = useState(false);
   const [editing, setEditing] = useState<{ meal: Meal; ingredientes: Ingrediente[] } | null>(null);
-  const [reminders, setReminders] = useState<Record<TipoRecordatorio, boolean>>({ agua: false, comidas: false });
   const [novedades, setNovedades] = useState<Novedad[]>([]);
   const [favoritas, setFavoritas] = useState<Set<string>>(new Set());
 
@@ -86,26 +97,28 @@ export default function DayScreen() {
     load();
   }, [load]);
 
+  const pasos = usePasos(date, activo);
+
   useEffect(() => {
-    getGoals(db).then(setGoals);
-    getPerfil(db)
-      .then(setPerfil)
-      .catch(() => {});
-    getModoObjetivos(db)
-      .then(setModoObjetivosState)
-      .catch(() => {});
     getGlassMl(db).then(setGlassMlState);
     loadFavoritas();
   }, [db, loadFavoritas]);
 
+  // Objetivos, perfil y preferencias de pasos se cambian en otras pestañas: se releen al volver.
+  useEffect(() => {
+    if (!activo) return;
+    getGoals(db).then(setGoals);
+    getPerfil(db)
+      .then(setPerfil)
+      .catch(() => {});
+    getObjetivoPasos(db).then(setObjetivoPasos);
+    getSumarKcalPasos(db).then(setSumarPasos);
+  }, [db, activo]);
+
   useEffect(() => {
     (async () => {
       // Pide permiso de notificaciones (solo la primera vez) y reprograma los recordatorios.
-      const reminders = () =>
-        initReminders(db)
-          .then(() => Promise.all([getRemindersEnabled(db, "agua"), getRemindersEnabled(db, "comidas")]))
-          .then(([agua, comidas]) => setReminders({ agua, comidas }))
-          .catch(() => {});
+      const reminders = () => initReminders(db).catch(() => {});
 
       const seen = await getSettings(db, "aviso_visto");
       if (!seen) {
@@ -162,17 +175,6 @@ export default function DayScreen() {
     setGlassMl(db, ml);
   };
 
-  const handleSaveGoals = async ({ goals: g, perfil: p, modo }: GuardarObjetivos) => {
-    await saveGoals(db, g);
-    if (p) await savePerfil(db, p, todayKey());
-    await setModoObjetivos(db, modo);
-    setGoals(g);
-    if (p) setPerfil(p);
-    setModoObjetivosState(modo);
-    setGoalsVisible(false);
-    syncReminders(db).catch(() => {});
-  };
-
   const openEdit = async (meal: Meal) => {
     const ingredientes = await getIngredientes(db, meal.id).catch(() => []);
     setEditing({ meal, ingredientes });
@@ -190,18 +192,6 @@ export default function DayScreen() {
     setEditing(null);
     load();
     actualizarFavoritoDesde(db, meal.id).catch(() => {});
-  };
-
-  const handleToggleReminders = async (tipo: TipoRecordatorio, on: boolean) => {
-    setReminders((r) => ({ ...r, [tipo]: on }));
-    const ok = await setRemindersEnabled(db, tipo, on).catch(() => false);
-    setReminders((r) => ({ ...r, [tipo]: ok }));
-    if (on && !ok) {
-      Alert.alert(
-        "Notificaciones desactivadas",
-        "Para recibir los recordatorios, permite las notificaciones de Mako en los ajustes del móvil.",
-      );
-    }
   };
 
   const handleToggleFavorita = async (meal: Meal) => {
@@ -247,6 +237,10 @@ export default function DayScreen() {
 
   const totals = sumTotals(meals);
   const isToday = date === todayKey();
+  const kcalPasos = kcalDePasos(pasos.pasos ?? 0, perfil?.altura || ALTURA_DEFECTO, perfil?.peso || PESO_DEFECTO);
+  // Si el usuario lo ha activado en la pestaña Pasos, lo que se gasta andando amplía el objetivo de kcal.
+  const goalsDia = goals && sumarPasos && kcalPasos > 0 ? { ...goals, kcal: goals.kcal + kcalPasos } : goals;
+  const conPasos = pasos.estado !== "no-disponible";
 
   return (
     <SafeAreaView style={styles.container} edges={["top", "left", "right"]}>
@@ -260,9 +254,6 @@ export default function DayScreen() {
             accessibilityLabel={mode === "dark" ? "Activar modo claro" : "Activar modo oscuro"}
           >
             <Text style={styles.gear}>{mode === "dark" ? "☀︎" : "☾"}</Text>
-          </Pressable>
-          <Pressable onPress={() => setGoalsVisible(true)} hitSlop={12}>
-            <Text style={styles.gear}>⚙︎</Text>
           </Pressable>
         </View>
       </View>
@@ -297,16 +288,29 @@ export default function DayScreen() {
               </Pressable>
             </View>
 
-            <WaterCard
-              ml={water}
-              goal={goals?.water ?? 0}
-              glassMl={glassMl}
-              onAdd={handleAddWater}
-              onRemoveLast={handleRemoveWater}
-              onChangeGlass={handleChangeGlass}
-            />
+            <View style={conPasos ? styles.fila : undefined}>
+              <WaterCard
+                ml={water}
+                goal={goals?.water ?? 0}
+                glassMl={glassMl}
+                onAdd={handleAddWater}
+                onRemoveLast={handleRemoveWater}
+                onChangeGlass={handleChangeGlass}
+                compacto={conPasos}
+              />
+              {conPasos ? (
+                <PasosCard
+                  estado={pasos.estado}
+                  pasos={pasos.pasos}
+                  objetivo={objetivoPasos}
+                  kcal={kcalPasos}
+                  onPress={onIrAPasos}
+                  onConectar={pasos.conectar}
+                />
+              ) : null}
+            </View>
 
-            <TotalsCard totals={totals} goals={goals} onSetGoals={() => setGoalsVisible(true)} />
+            <TotalsCard totals={totals} goals={goalsDia} onSetGoals={onEditarObjetivos} />
           </>
         }
         ListHeaderComponentStyle={styles.listHeader}
@@ -344,16 +348,6 @@ export default function DayScreen() {
         }}
       />
 
-      <GoalsModal
-        visible={goalsVisible}
-        initial={goals}
-        perfil={perfil}
-        modo={modoObjetivos}
-        reminders={reminders}
-        onToggleReminders={handleToggleReminders}
-        onClose={() => setGoalsVisible(false)}
-        onSave={handleSaveGoals}
-      />
     </SafeAreaView>
   );
 }
@@ -381,6 +375,8 @@ const makeStyles = (colors: Colors) =>
     },
     arrow: { fontSize: 32, color: colors.text, paddingHorizontal: 8 },
     dateLabel: { fontSize: 18, fontWeight: "600", color: colors.text, textTransform: "capitalize" },
+    // Agua y pasos, uno al lado del otro.
+    fila: { flexDirection: "row", gap: 10, marginHorizontal: 16, marginBottom: 12 },
     list: { paddingHorizontal: 16, paddingBottom: 100 },
     // Las tarjetas ya llevan su propio margen lateral: anulamos el padding de la lista.
     listHeader: { marginHorizontal: -16 },
