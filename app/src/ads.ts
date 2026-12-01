@@ -4,7 +4,7 @@ import mobileAds, {
   AdsConsentPrivacyOptionsRequirementStatus,
   TestIds,
 } from "react-native-google-mobile-ads";
-import { ADMOB_REWARDED_AD_UNIT } from "./config";
+import { ADMOB_NATIVE_AD_UNIT, ADMOB_REWARDED_AD_UNIT } from "./config";
 
 /**
  * Bloque de anuncios bonificados. Sin ID configurado, el de prueba de Google, pero con ese AdMob
@@ -12,6 +12,9 @@ import { ADMOB_REWARDED_AD_UNIT } from "./config";
  * romper las normas de AdMob, registra tu móvil como dispositivo de prueba (los emuladores ya lo son).
  */
 export const BLOQUE_BONIFICADO = ADMOB_REWARDED_AD_UNIT || TestIds.REWARDED;
+
+/** Bloque de la tarjeta de anuncio nativo que sale debajo del desglose de cada comida. */
+export const BLOQUE_NATIVO = ADMOB_NATIVE_AD_UNIT || TestIds.NATIVE;
 
 let preparando: Promise<boolean> | null = null;
 
@@ -56,4 +59,13 @@ export async function hayOpcionesDePrivacidad() {
 
 export function abrirOpcionesDePrivacidad() {
   return AdsConsent.showPrivacyOptionsForm().catch(() => undefined);
+}
+
+/**
+ * Para la tarjeta de anuncio: espera a que termine el consentimiento si ya se está pidiendo
+ * (lo lanza «Analizar») y, si no, arranca el SDK solo si ya había consentimiento. Nunca enseña
+ * el formulario por sí misma.
+ */
+export function anunciosListos(): Promise<boolean> {
+  return preparando ?? prepararSiYaHayConsentimiento();
 }

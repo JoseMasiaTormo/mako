@@ -12,6 +12,12 @@ export type Novedad = {
  */
 export const NOVEDADES: Novedad[] = [
   {
+    version: "1.8.1",
+    cambios: [
+      "Debajo del desglose de una comida puede salir una pequeña tarjeta de anuncio. Así Mako sigue siendo gratis. No interrumpe nada y lo que comes no se usa para elegir el anuncio.",
+    ],
+  },
+  {
     version: "1.8.0",
     cambios: [
       "Mako cuenta tus pasos: en la nueva pestaña Pasos, conecta Health Connect y verás tus pasos de hoy, las kcal que gastas andando, los km y tu semana. En Android 14 o más, el móvil los cuenta solo aunque Mako esté cerrada.",

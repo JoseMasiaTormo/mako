@@ -35,6 +35,8 @@ import { useUso } from "../hooks/useUso";
 import UnitStepper from "./UnitStepper";
 import MicButton from "./MicButton";
 import RecargaAnuncio from "./RecargaAnuncio";
+import AnuncioNativo from "./AnuncioNativo";
+import { prepararAnuncios } from "../ads";
 import { useDictado } from "../hooks/useDictado";
 import { gramosDeUnidades } from "../utils/unidades";
 
@@ -192,8 +194,15 @@ export default function AddMealModal({ visible, onClose, onSave }: Props) {
     onClose();
   };
 
+  // Al buscar una comida (analizar o escanear) se pide el consentimiento de anuncios, solo la
+  // primera vez y solo donde la ley lo exige, para enseñar la tarjeta de anuncio con el desglose.
+  const pedirConsentimiento = () => {
+    prepararAnuncios().catch(() => undefined);
+  };
+
   const analizar = async () => {
     if (!texto.trim() || loading) return;
+    pedirConsentimiento();
     setLoading(true);
     try {
       // Si lo escrito es el nombre de uno de Mis productos, se usa directamente y no se gasta IA.
@@ -222,6 +231,7 @@ export default function AddMealModal({ visible, onClose, onSave }: Props) {
 
   const handleScanned = async (codigo: string) => {
     setScanning(false);
+    pedirConsentimiento();
     setLoading(true);
     try {
       // 1. Mis productos (sin red). 2. Open Food Facts.
@@ -599,12 +609,13 @@ export default function AddMealModal({ visible, onClose, onSave }: Props) {
             {Math.round(total.grasa)}
           </Text>
         </View>
+        <AnuncioNativo />
         <View style={styles.buttons}>
           <Pressable
             style={[styles.button, styles.cancel]}
             onPress={() => {
               setItems([]);
-              setEscaneado(null);
+                        setEscaneado(null);
             }}
           >
             <Text style={styles.cancelText}>Volver</Text>
