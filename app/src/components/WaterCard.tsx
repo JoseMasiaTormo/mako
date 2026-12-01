@@ -15,22 +15,24 @@ type Props = {
   onAdd: () => void;
   onRemoveLast: () => void;
   onChangeGlass: (ml: number) => void;
+  /** Versión estrecha para ir al lado de la tarjeta de pasos. */
+  compacto?: boolean;
 };
 
 function formatMl(ml: number) {
   return ml >= 1000 ? `${(ml / 1000).toLocaleString("es-ES", { maximumFractionDigits: 2 })} L` : `${Math.round(ml)} ml`;
 }
 
-export default function WaterCard({ ml, goal, glassMl, onAdd, onRemoveLast, onChangeGlass }: Props) {
+export default function WaterCard({ ml, goal, glassMl, onAdd, onRemoveLast, onChangeGlass, compacto }: Props) {
   const styles = useThemedStyles(makeStyles);
   const [editing, setEditing] = useState(false);
   const pct = goal > 0 ? Math.min(ml / goal, 1) * 100 : 0;
 
   return (
-    <View style={styles.card}>
-      <View style={styles.info}>
+    <View style={[styles.card, compacto && styles.cardCompacto]}>
+      <View style={compacto ? undefined : styles.info}>
         <Text style={styles.label}>💧 Agua</Text>
-        <Text style={styles.amount}>
+        <Text style={[styles.amount, compacto && styles.amountCompacto]} numberOfLines={1} adjustsFontSizeToFit>
           {formatMl(ml)}
           {goal > 0 ? <Text style={styles.goal}> / {formatMl(goal)}</Text> : null}
         </Text>
@@ -48,15 +50,15 @@ export default function WaterCard({ ml, goal, glassMl, onAdd, onRemoveLast, onCh
             accessibilityRole="button"
             accessibilityLabel={`Cambiar cantidad por vaso, ahora ${glassMl} mililitros`}
           >
-            <Text style={styles.chipText}>Vaso: {glassMl} ml ✎</Text>
+            <Text style={styles.chipText}>{compacto ? `${glassMl} ml ✎` : `Vaso: ${glassMl} ml ✎`}</Text>
           </Pressable>
-          {goal > 0 && ml >= goal ? <Text style={styles.done}>¡Objetivo cumplido!</Text> : null}
+          {!compacto && goal > 0 && ml >= goal ? <Text style={styles.done}>¡Objetivo cumplido!</Text> : null}
         </View>
       </View>
 
-      <View style={styles.buttons}>
+      <View style={[styles.buttons, compacto && styles.buttonsCompacto]}>
         <Pressable
-          style={({ pressed }) => [styles.btn, styles.minus, pressed && styles.pressed, ml <= 0 && styles.disabled]}
+          style={({ pressed }) => [styles.btn, compacto && styles.btnCompacto, styles.minus, pressed && styles.pressed, ml <= 0 && styles.disabled]}
           onPress={onRemoveLast}
           disabled={ml <= 0}
           hitSlop={6}
@@ -66,7 +68,7 @@ export default function WaterCard({ ml, goal, glassMl, onAdd, onRemoveLast, onCh
           <Text style={[styles.btnText, styles.minusText]}>−</Text>
         </Pressable>
         <Pressable
-          style={({ pressed }) => [styles.btn, styles.plus, pressed && styles.pressed]}
+          style={({ pressed }) => [styles.btn, compacto && styles.btnCompacto, styles.plus, pressed && styles.pressed]}
           onPress={onAdd}
           hitSlop={6}
           accessibilityRole="button"
@@ -175,7 +177,20 @@ const makeStyles = (colors: Colors) =>
       borderColor: colors.water,
       gap: 12,
     },
+    cardCompacto: {
+      // El agua se lleva más sitio que los pasos (que van a 1).
+      flex: 1.7,
+      flexDirection: "column",
+      alignItems: "stretch",
+      marginHorizontal: 0,
+      marginBottom: 0,
+      padding: 14,
+      gap: 8,
+    },
     info: { flex: 1 },
+    amountCompacto: { fontSize: 22 },
+    buttonsCompacto: { marginTop: "auto" },
+    btnCompacto: { flex: 1, width: undefined, height: 38, borderRadius: 19 },
     label: { fontSize: 13, fontWeight: "600", color: colors.water, marginBottom: 2 },
     amount: { fontSize: 24, fontWeight: "700", color: colors.text },
     goal: { fontSize: 16, fontWeight: "500", color: colors.muted },

@@ -18,6 +18,11 @@ export const lightColors = {
   fat: "#DB2777",
   water: "#0284C7",
   waterSoft: "#E0F2FE",
+  // Pasos: naranja, distinto del ámbar de los carbos.
+  steps: "#EA580C",
+  stepsText: "#C2410C",
+  stepsSoft: "#FFF7ED",
+  stepsTrack: "#FED7AA",
 };
 
 export type Colors = typeof lightColors;
@@ -36,6 +41,10 @@ export const darkColors: Colors = {
   fat: "#F472B6",
   water: "#38BDF8",
   waterSoft: "#0C2A3D",
+  steps: "#FB923C",
+  stepsText: "#FDBA74",
+  stepsSoft: "#2B1608",
+  stepsTrack: "#7C2D12",
 };
 
 export type ThemeMode = "light" | "dark";

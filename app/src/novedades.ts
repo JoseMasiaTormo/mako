@@ -12,9 +12,17 @@ export type Novedad = {
  */
 export const NOVEDADES: Novedad[] = [
   {
+    version: "1.8.0",
+    cambios: [
+      "Mako cuenta tus pasos: en la nueva pestaña Pasos, conecta Health Connect y verás tus pasos de hoy, las kcal que gastas andando, los km y tu semana. En Android 14 o más, el móvil los cuenta solo aunque Mako esté cerrada.",
+      "Si quieres, las kcal de tus pasos se pueden sumar a tu objetivo del día. Viene desactivado, porque tu objetivo ya cuenta con tu actividad.",
+      "Nueva barra abajo con Día, Pasos y Objetivos. Tus objetivos, tus datos y los recordatorios están ahora en Objetivos, donde también puedes apuntar tu peso de cada día.",
+    ],
+  },
+  {
     version: "1.7.0",
     cambios: [
-      "Mako ya puede calcular tus objetivos: en Objetivos (⚙︎), elige «Con mis datos» y dinos tu sexo, edad, altura, peso, cuánto te mueves y qué quieres conseguir. Te dice tus kcal, proteína, carbos y grasa, y de dónde sale cada número.",
+      "Mako ya puede calcular tus objetivos: en Objetivos, elige «Con mis datos» y dinos tu sexo, edad, altura, peso, cuánto te mueves y qué quieres conseguir. Te dice tus kcal, proteína, carbos y grasa, y de dónde sale cada número.",
       "Puedes cambiar tus datos cuando quieras. Si cambias tu peso, los objetivos se recalculan solos.",
       "¿Prefieres poner tus números? En «A mano» siguen tus objetivos de siempre, tal cual los tenías.",
     ],

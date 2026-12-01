@@ -1,6 +1,6 @@
 # Política de privacidad de Mako
 
-**Última actualización:** 20 de noviembre de 2026
+**Última actualización:** 1 de diciembre de 2026
 
 Esta política explica qué datos trata la aplicación **Mako** (paquete `es.josemasia.mako`), para qué se usan, con quién se comparten y qué puedes hacer con ellos.
 
@@ -11,7 +11,8 @@ Para cualquier duda o solicitud sobre privacidad puedes escribir a **josemasia20
 
 ## Resumen
 
-- Tu diario de comidas, tus objetivos, tu registro de agua y tus productos guardados se almacenan **solo en tu dispositivo**.
+- Tu diario de comidas, tus objetivos, tus datos físicos (sexo, edad, altura y peso), tu registro de agua y tus productos guardados se almacenan **solo en tu dispositivo**.
+- Si lo activas, Mako **lee** tus pasos de **Health Connect**. Esos datos no salen de tu dispositivo ni se comparten con nadie.
 - Ahora mismo Mako no te pide crear una cuenta ni te pide tu nombre, tu email o tu ubicación.
 - Cuando usas las funciones de inteligencia artificial, el texto que escribes o la foto de la etiqueta se envían a nuestro servidor y de ahí a **Google Gemini** para analizarlos. No guardamos ese contenido.
 - Si llegas al límite diario de análisis con IA, puedes ver **de forma voluntaria** un anuncio de **Google AdMob** para conseguir más. Solo entonces se cargan anuncios.
@@ -23,6 +24,8 @@ La aplicación guarda localmente, en una base de datos del propio móvil:
 
 - Las comidas que registras (descripción, cantidades, calorías y macronutrientes).
 - Tus objetivos diarios y el registro de agua.
+- Los datos que pones para calcular tus objetivos (sexo, edad, altura, nivel de actividad y meta) y tu historial de peso.
+- Tu objetivo de pasos y tus preferencias sobre los pasos. Los pasos en sí no se guardan en Mako: se leen de Health Connect cada vez que hace falta.
 - Los productos que guardas en _Mis productos_.
 - Tus preferencias, como los recordatorios.
 - Un **identificador aleatorio de instalación** (un UUID generado por la app). No está ligado a tu identidad, a tu cuenta de Google ni a ningún identificador publicitario o del dispositivo.
@@ -79,13 +82,25 @@ Mako no muestra anuncios mientras usas la app. Solo si te quedas sin análisis c
 
 Puedes restablecer o eliminar tu identificador de publicidad en los ajustes de Android (_Google > Anuncios_).
 
+### 7. Pasos (Health Connect)
+
+Si conectas Health Connect en la pestaña Pasos, Mako pide permiso para **leer tus pasos** (permiso `READ_STEPS`). No pide ningún otro dato de salud y **no escribe** nada en Health Connect.
+
+- Los pasos se usan solo dentro de la app, para mostrarte los de hoy y los de la semana, y para estimar los km, los minutos andando y las kcal gastadas (con tu altura y tu peso, que también están solo en tu móvil).
+- Los pasos **no se envían a nuestro servidor ni a ningún tercero**, no se usan para publicidad y no se venden.
+- Mako no guarda una copia de tus pasos: los lee de Health Connect cuando abres la app.
+- Puedes quitar el permiso cuando quieras desde los ajustes de Health Connect (también hay un enlace en la pestaña Pasos). Si lo quitas, Mako deja de poder leerlos.
+
+El uso de la información recibida de Health Connect cumple la [política de permisos de Health Connect](https://support.google.com/googleplay/android-developer/answer/12991134), incluidos los requisitos de uso limitado.
+
 ## Permisos de la aplicación
 
 - **Cámara**: para escanear códigos de barras y hacer fotos a las tablas nutricionales. El código de barras se lee en el propio dispositivo. Las fotos de etiquetas solo se envían cuando pides analizarlas y no se guardan en la galería.
 - **Micrófono**: solo para el dictado por voz, mientras el micrófono del modo Automático está activo. Se pide la primera vez que lo pulsas y puedes negarlo: la app sigue funcionando escribiendo.
+- **Pasos (Health Connect)**: solo lectura de los pasos, para la pestaña Pasos (apartado 7). Se pide cuando pulsas _Conectar Health Connect_ y puedes negarlo: el resto de la app funciona igual.
 - **Notificaciones**: para los recordatorios de comidas y agua que tú configures. Se programan en el propio dispositivo y no pasan por ningún servidor.
 
-Mako no accede a tu ubicación, contactos ni archivos.
+Mako no accede a tu ubicación, contactos ni archivos, ni a otros datos de salud aparte de los pasos.
 
 ## Finalidad y base legal
 
@@ -95,6 +110,7 @@ Tratamos los datos descritos únicamente para:
 - Limitar el uso diario y proteger el servicio frente a abusos (interés legítimo).
 - Detectar y corregir errores técnicos (interés legítimo).
 - Darte análisis extra cuando ves un anuncio bonificado (ejecución del servicio que pides). Los anuncios personalizados solo se muestran con tu consentimiento.
+- Mostrarte tus pasos y lo que gastas andando, solo dentro de tu móvil (tu consentimiento, al darle permiso en Health Connect).
 
 ## Con quién se comparten los datos
 
@@ -118,7 +134,7 @@ Todas las comunicaciones entre la app y los servicios externos se realizan cifra
 
 ## Tus derechos
 
-Según el Reglamento General de Protección de Datos (RGPD), puedes solicitar el acceso, la rectificación, la supresión, la limitación u oposición al tratamiento y la portabilidad de tus datos escribiendo a **[EMAIL DE CONTACTO]**.
+Según el Reglamento General de Protección de Datos (RGPD), puedes solicitar el acceso, la rectificación, la supresión, la limitación u oposición al tratamiento y la portabilidad de tus datos escribiendo a **josemasia2004@gmail.com**.
 
 Como casi todos los datos se guardan solo en tu dispositivo, puedes borrarlos tú mismo en cualquier momento desinstalando la app o borrando sus datos desde los ajustes de Android. Los datos del servidor no están asociados a tu identidad, así que, en la práctica, no podemos vincularlos a ti.
 
