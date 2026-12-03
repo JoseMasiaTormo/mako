@@ -52,6 +52,12 @@ import {
 } from "../pasos";
 import NovedadesModal from "../components/NovedadesModal";
 import { getNovedadesPendientes, marcarNovedadesVistas, Novedad } from "../novedades";
+import { useRacha } from "../hooks/useRacha";
+import RachaChip from "../components/RachaChip";
+import RachaSemanaCard from "../components/RachaSemanaCard";
+import RachaDetalleModal from "../components/RachaDetalleModal";
+import RachaPerdidaModal from "../components/RachaPerdidaModal";
+import MedallaModal from "../components/MedallaModal";
 import { Colors, useTheme, useThemedStyles } from "../theme";
 
 type Props = {
@@ -80,6 +86,8 @@ export default function DayScreen({ activo, onIrAPasos, onEditarObjetivos }: Pro
   const [editing, setEditing] = useState<{ meal: Meal; ingredientes: Ingrediente[] } | null>(null);
   const [novedades, setNovedades] = useState<Novedad[]>([]);
   const [favoritas, setFavoritas] = useState<Set<string>>(new Set());
+  const racha = useRacha(db);
+  const [detalleRacha, setDetalleRacha] = useState(false);
 
   const loadFavoritas = useCallback(() => {
     getClavesFavoritos(db)
@@ -154,6 +162,7 @@ export default function DayScreen({ activo, onIrAPasos, onEditarObjetivos }: Pro
     setModalVisible(false);
     load();
     loadFavoritas();
+    racha.recargar();
     if (date === todayKey()) syncReminders(db).catch(() => {});
   };
 
@@ -229,6 +238,7 @@ export default function DayScreen({ activo, onIrAPasos, onEditarObjetivos }: Pro
         onPress: async () => {
           await deleteMeal(db, meal.id);
           load();
+          racha.recargar(); // si era la única comida del día, ese día deja de contar
           if (date === todayKey()) syncReminders(db).catch(() => {});
         },
       },
@@ -241,12 +251,16 @@ export default function DayScreen({ activo, onIrAPasos, onEditarObjetivos }: Pro
   // Si el usuario lo ha activado en la pestaña Pasos, lo que se gasta andando amplía el objetivo de kcal.
   const goalsDia = goals && sumarPasos && kcalPasos > 0 ? { ...goals, kcal: goals.kcal + kcalPasos } : goals;
   const conPasos = pasos.estado !== "no-disponible";
+  // Un modal cada vez: primero las novedades, luego el aviso de racha perdida y luego las medallas.
+  const avisoRacha = racha.avisoVisible && novedades.length === 0 && !detalleRacha;
+  const celebracion = novedades.length === 0 && !avisoRacha && !detalleRacha ? racha.celebrar : [];
 
   return (
     <SafeAreaView style={styles.container} edges={["top", "left", "right"]}>
       <View style={[styles.topBar, compacta && styles.topBarCompacta]}>
         <Logo height={24} />
         <View style={styles.actions}>
+          {racha.estado && <RachaChip dias={racha.estado.actual} onPress={() => setDetalleRacha(true)} />}
           <Pressable
             onPress={toggleTheme}
             hitSlop={12}
@@ -287,6 +301,10 @@ export default function DayScreen({ activo, onIrAPasos, onEditarObjetivos }: Pro
                 <Text style={styles.arrow}>›</Text>
               </Pressable>
             </View>
+
+            {racha.estado && racha.datos && (
+              <RachaSemanaCard estado={racha.estado} datos={racha.datos} onPress={() => setDetalleRacha(true)} />
+            )}
 
             <View style={conPasos ? styles.fila : undefined}>
               <WaterCard
@@ -347,6 +365,28 @@ export default function DayScreen({ activo, onIrAPasos, onEditarObjetivos }: Pro
           marcarNovedadesVistas(db).catch(() => {});
         }}
       />
+
+      {racha.estado && racha.datos && (
+        <RachaDetalleModal
+          visible={detalleRacha}
+          estado={racha.estado}
+          datos={racha.datos}
+          onRecuperar={racha.recuperar}
+          onClose={() => setDetalleRacha(false)}
+        />
+      )}
+
+      <RachaPerdidaModal
+        visible={avisoRacha}
+        rota={racha.estado?.rota ?? null}
+        recuperacionDisponible={racha.estado?.recuperacionDisponible ?? false}
+        recuperacionVuelve={racha.estado?.recuperacionVuelve ?? null}
+        onRecuperar={racha.recuperar}
+        onEmpezarDeCero={racha.empezarDeCero}
+        onClose={racha.cerrarAviso}
+      />
+
+      <MedallaModal medallas={celebracion} onClose={racha.cerrarCelebracion} />
 
     </SafeAreaView>
   );
