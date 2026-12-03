@@ -1,5 +1,5 @@
 const DAYS = ["domingo", "lunes", "martes", "miercoles", "jueves", "viernes", "sabado"];
-const MONTHS = [
+export const MONTHS = [
   "enero",
   "febrero",
   "marzo",

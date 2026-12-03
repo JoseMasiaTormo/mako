@@ -12,6 +12,14 @@ export type Novedad = {
  */
 export const NOVEDADES: Novedad[] = [
   {
+    version: "1.9.0",
+    cambios: [
+      "Llegan las rachas 🔥: cada día que apuntes al menos una comida suma un día a tu racha. Arriba verás cuántos días llevas y cómo va tu semana.",
+      "Si un día se te olvida, tienes 48 horas para recuperar tu racha viendo un anuncio (una vez por semana).",
+      "Consigue medallas a los 7, 30 y 100 días seguidos. Toca la llama para ver tu calendario y tus medallas.",
+    ],
+  },
+  {
     version: "1.8.1",
     cambios: [
       "Debajo del desglose de una comida puede salir una pequeña tarjeta de anuncio. Así Mako sigue siendo gratis. No interrumpe nada y lo que comes no se usa para elegir el anuncio.",

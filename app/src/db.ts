@@ -42,7 +42,7 @@ export type Totals = {
   fat: number;
 };
 
-const DB_VERSION = 11;
+const DB_VERSION = 12;
 
 export async function migrate(db: SQLiteDatabase) {
   const row = await db.getFirstAsync<{ user_version: number }>("PRAGMA user_version");
@@ -218,6 +218,29 @@ export async function migrate(db: SQLiteDatabase) {
       );
     `);
     version = 11;
+  }
+
+  if (version === 11) {
+    // Rachas. La racha en sí sale de las comidas guardadas; aquí solo va lo que no se puede
+    // sacar de ellas: los días recuperados con un anuncio (sin inventar comidas), cuándo se
+    // ha usado esa recuperación (una por semana) y las medallas conseguidas.
+    await db.execAsync(`
+      CREATE TABLE IF NOT EXISTS racha_recuperados (
+        fecha TEXT PRIMARY KEY NOT NULL,
+        creado TEXT NOT NULL DEFAULT (datetime('now'))
+      );
+      CREATE TABLE IF NOT EXISTS racha_resurrecciones (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        fecha TEXT NOT NULL,
+        dias TEXT NOT NULL,
+        creado TEXT NOT NULL DEFAULT (datetime('now'))
+      );
+      CREATE TABLE IF NOT EXISTS medallas (
+        dias INTEGER PRIMARY KEY NOT NULL,
+        fecha TEXT NOT NULL
+      );
+    `);
+    version = 12;
   }
 
   await db.execAsync(`PRAGMA user_version = ${DB_VERSION}`);
@@ -720,4 +743,45 @@ export async function getGlassMl(db: SQLiteDatabase) {
 
 export function setGlassMl(db: SQLiteDatabase, ml: number) {
   return setSettings(db, GLASS_KEY, String(ml));
+}
+
+// ---------- Rachas ----------
+
+/** Día y momento de guardado de cada comida, para calcular la racha (ver racha.ts). */
+export function getComidasParaRacha(db: SQLiteDatabase) {
+  return db.getAllAsync<{ date: string; created_at: string }>("SELECT DISTINCT date, created_at FROM meals");
+}
+
+export async function getDiasRecuperados(db: SQLiteDatabase) {
+  const rows = await db.getAllAsync<{ fecha: string }>("SELECT fecha FROM racha_recuperados");
+  return new Set(rows.map((r) => r.fecha));
+}
+
+/** Días (locales) en que se ha usado la recuperación con anuncio. */
+export async function getUsosRecuperacion(db: SQLiteDatabase) {
+  const rows = await db.getAllAsync<{ fecha: string }>("SELECT fecha FROM racha_resurrecciones");
+  return rows.map((r) => r.fecha);
+}
+
+/** Guarda una recuperación: los días que faltaban pasan a contar como recuperados. */
+export async function guardarRecuperacion(db: SQLiteDatabase, hoy: string, dias: string[]) {
+  await db.withTransactionAsync(async () => {
+    for (const d of dias) {
+      await db.runAsync("INSERT OR IGNORE INTO racha_recuperados (fecha) VALUES (?)", d);
+    }
+    await db.runAsync("INSERT INTO racha_resurrecciones (fecha, dias) VALUES (?, ?)", hoy, dias.join(","));
+  });
+}
+
+export async function getMedallas(db: SQLiteDatabase) {
+  const rows = await db.getAllAsync<{ dias: number }>("SELECT dias FROM medallas");
+  return rows.map((r) => r.dias);
+}
+
+export async function guardarMedallas(db: SQLiteDatabase, metas: number[], hoy: string) {
+  await db.withTransactionAsync(async () => {
+    for (const m of metas) {
+      await db.runAsync("INSERT OR IGNORE INTO medallas (dias, fecha) VALUES (?, ?)", m, hoy);
+    }
+  });
 }

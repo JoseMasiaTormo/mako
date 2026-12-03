@@ -23,6 +23,10 @@ export const lightColors = {
   stepsText: "#C2410C",
   stepsSoft: "#FFF7ED",
   stepsTrack: "#FED7AA",
+  // Racha: el naranja de la llama. Para texto pequeño, streakText (más oscuro, se lee mejor).
+  streak: "#F26B1D",
+  streakText: "#C2410C",
+  streakSoft: "#FFF4EC",
 };
 
 export type Colors = typeof lightColors;
@@ -45,6 +49,9 @@ export const darkColors: Colors = {
   stepsText: "#FDBA74",
   stepsSoft: "#2B1608",
   stepsTrack: "#7C2D12",
+  streak: "#FB8A45",
+  streakText: "#FDBA74",
+  streakSoft: "#2B1608",
 };
 
 export type ThemeMode = "light" | "dark";
