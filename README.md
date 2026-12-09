@@ -6,7 +6,7 @@
 
 ### Cuenta calorías y macros escribiendo lo que has comido, escaneando el código de barras o haciendo una foto a la etiqueta.
 
-*"plato de garbanzos con pollo y una caña"* → **kcal · proteína · carbos · grasa**, al momento.
+_"plato de garbanzos con pollo y una caña"_ → **kcal · proteína · carbos · grasa**, al momento.
 
 <br/>
 
@@ -39,9 +39,9 @@
 
 1. **Escribiéndola** en lenguaje natural, como se lo contarías a un amigo. Una IA nutricionista pensada para la **cocina española** la separa en ingredientes, estima las raciones y calcula los macros.
 2. **Escaneando el código de barras** del envase, que trae los valores reales de [Open Food Facts](https://es.openfoodfacts.org).
-3. **Haciendo una foto a la tabla nutricional** cuando el producto no está en ninguna base de datos. La IA la lee y el producto se guarda en *Mis productos* para la próxima vez.
+3. **Haciendo una foto a la tabla nutricional** cuando el producto no está en ninguna base de datos. La IA la lee y el producto se guarda en _Mis productos_ para la próxima vez.
 
-¿Y si al escribir mencionas una marca? *"Una Coca-Cola Zero y un yogur griego Hacendado"* → Mako detecta que son **productos envasados** y busca los **valores reales de la etiqueta**: primero en tus productos guardados y luego en Open Food Facts. Lo casero se estima y lo envasado se saca de la etiqueta.
+¿Y si al escribir mencionas una marca? _"Una Coca-Cola Zero y un yogur griego Hacendado"_ → Mako detecta que son **productos envasados** y busca los **valores reales de la etiqueta**: primero en tus productos guardados y luego en Open Food Facts. Lo casero se estima y lo envasado se saca de la etiqueta.
 
 <!-- IMAGEN: GIF del flujo completo (escribir una comida → Analizar → desglose → Guardar)
 <div align="center">
@@ -51,10 +51,10 @@
 
 El proyecto es un **monorepo** con dos piezas:
 
-| Proyecto | Qué es | Stack |
-|---|---|---|
-| 📱 [`app/`](./app) | La app móvil (Android · iOS) | Expo 58 · React Native 0.88 · React 19 · `expo-sqlite` · `expo-camera` |
-| ⚡ [`api/`](./api) | Backend serverless que habla con la IA | Cloudflare Workers · D1 · Gemini · Wrangler · Vitest |
+| Proyecto           | Qué es                                 | Stack                                                                  |
+| ------------------ | -------------------------------------- | ---------------------------------------------------------------------- |
+| 📱 [`app/`](./app) | La app móvil (Android · iOS)           | Expo 58 · React Native 0.88 · React 19 · `expo-sqlite` · `expo-camera` |
+| ⚡ [`api/`](./api) | Backend serverless que habla con la IA | Cloudflare Workers · D1 · Gemini · Wrangler · Vitest                   |
 
 ---
 
@@ -62,9 +62,13 @@ El proyecto es un **monorepo** con dos piezas:
 
 <p align="center">
   <img src="docs/img/dia.png" alt="Pantalla del día con calorías y macros" width="240" />
-  <img src="docs/img/nuevo.png" alt="Añadir comida con IA desglosada por ingredientes" width="240" />
+  <img src="docs/img/dia_oscuro.png" alt="Añadir comida con IA desglosada por ingredientes" width="240" />
   <img src="docs/img/objetivos.png" alt="Objetivos diarios" width="240" />
-  <img src="docs/img/escaner.png" alt="Escáner de código de barras" width="240" />
+  <img src="docs/img/nuevo.png" alt="Añadir comida con IA desglosada por ingredientes" width="240" />
+  <img src="docs/img/nuevo_manual.png" alt="Escáner de código de barras" width="240" />
+  <img src="docs/img/nuevo_favs.png" alt="Pantalla del día con calorías y macros" width="240" />
+  <img src="docs/img/pasos.png" alt="Objetivos diarios" width="240" />
+  <img src="docs/img/rachas.png" alt="Escáner de código de barras" width="240" />
 </p>
 
 ---
@@ -76,19 +80,21 @@ El proyecto es un **monorepo** con dos piezas:
 <td width="50%" valign="top">
 
 ### 🧠 Análisis con IA
+
 - Describe la comida en **lenguaje natural**, sin pesos.
 - Desglose automático en **ingredientes principales**.
 - Si no indicas cantidad, usa la ración normal de un adulto en España.
-- Respeta las cantidades que digas: *"2 huevos"*, *"media pizza"*, *"200 g"*.
+- Respeta las cantidades que digas: _"2 huevos"_, _"media pizza"_, _"200 g"_.
 - Incluye el **aceite** de cocinar o aliñar cuando el plato lo lleva (el gran olvidado 👀).
-- **Mismo alimento, mismos valores**: la primera estimación de cada alimento se guarda y se reutiliza, así que *"200 g de pechuga de pollo"* da hoy lo mismo que mañana.
+- **Mismo alimento, mismos valores**: la primera estimación de cada alimento se guarda y se reutiliza, así que _"200 g de pechuga de pollo"_ da hoy lo mismo que mañana.
 
 </td>
 <td width="50%" valign="top">
 
 ### 🏷️ Productos de marca → datos reales
+
 - Detecta marcas y supermercados (Hacendado, Lidl, Danone, Coca-Cola…).
-- *"Mercadona"* se traduce a **Hacendado** automáticamente.
+- _"Mercadona"_ se traduce a **Hacendado** automáticamente.
 - Busca primero en **Mis productos** y después en **Open Food Facts**, con un sistema de puntuación propio.
 - Distingue variantes: **zero, light, sin azúcar, desnatado…**
 - Cada ingrediente muestra su origen: `Etiqueta` ✅ o `Estimado` 🤖.
@@ -99,6 +105,7 @@ El proyecto es un **monorepo** con dos piezas:
 <td width="50%" valign="top">
 
 ### 📷 Código de barras y foto de etiqueta
+
 - **Escanea** EAN-13, EAN-8 y UPC con la cámara.
 - Consulta directa a Open Food Facts por código, con la ración del envase por defecto.
 - ¿No aparece? **Haz una foto a la tabla nutricional** y la IA rellena kcal, proteína, carbos, grasa, nombre, marca y ración.
@@ -109,6 +116,7 @@ El proyecto es un **monorepo** con dos piezas:
 <td width="50%" valign="top">
 
 ### 🎯 Objetivos diarios
+
 - Fija tu objetivo de **kcal, proteína, carbos y grasa**.
 - Mako te dice **cuántas kcal suman tus macros** y te deja usar ese valor con un toque.
 - La tarjeta de totales muestra **barras de progreso** (`72 / 140 g`) y cuántas kcal **te quedan**.
@@ -120,6 +128,7 @@ El proyecto es un **monorepo** con dos piezas:
 <td width="50%" valign="top">
 
 ### ✏️ Control total
+
 - Ajusta los **gramos** de cada ingrediente y los macros se recalculan al momento.
 - Elimina ingredientes que la IA haya añadido de más.
 - Modo **manual** para meter los valores a mano.
@@ -130,6 +139,7 @@ El proyecto es un **monorepo** con dos piezas:
 <td width="50%" valign="top">
 
 ### 📅 Diario offline-first
+
 - Navega por días: **Hoy, Ayer, Mañana** y cualquier fecha.
 - Totales del día: **kcal, proteína, carbos y grasa**.
 - Todo se guarda **en el dispositivo** con SQLite (WAL).
@@ -251,7 +261,7 @@ flowchart TD
 El Worker no depende de un único modelo. Los prueba en cascada:
 
 ```ts
-const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
+const MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
 ```
 
 Cada modelo se intenta **2 veces** con backoff (500 ms, 1000 ms) cuando hay errores `500/503/504`. Si todo falla, devuelve un error legible (`saturado`, `cuota`, `ia`) que la app traduce a mensajes en español.
@@ -265,13 +275,13 @@ La respuesta de Gemini se fuerza con `responseMimeType: application/json` + `res
 
 <br/>
 
-Un modelo de IA no siempre responde lo mismo: *"200 g de pechuga de pollo"* podía dar 220 kcal un día y 330 al siguiente. Para evitarlo hay tres capas:
+Un modelo de IA no siempre responde lo mismo: _"200 g de pechuga de pollo"_ podía dar 220 kcal un día y 330 al siguiente. Para evitarlo hay tres capas:
 
 1. **`temperature: 0`** en `/analizar`, para que el modelo sea lo más determinista posible.
 2. **La IA da valores por 100 g, no totales.** El Worker hace la multiplicación por los gramos, así que 300 g son siempre 1,5 veces 200 g. El prompt pide además valores de referencia de las tablas españolas (BEDCA) y nombres siempre iguales para el mismo alimento.
-3. **Caché local de alimentos genéricos** (`alimentos_cache`). La primera vez que se estima un alimento sin marca, la app guarda sus valores por 100 g. Las siguientes veces usa esos valores aunque la IA diga otra cosa. La clave se normaliza (sin tildes, mayúsculas, palabras vacías ni plurales sencillos), así que *"Huevos"* y *"huevo"* son el mismo alimento.
+3. **Caché local de alimentos genéricos** (`alimentos_cache`). La primera vez que se estima un alimento sin marca, la app guarda sus valores por 100 g. Las siguientes veces usa esos valores aunque la IA diga otra cosa. La clave se normaliza (sin tildes, mayúsculas, palabras vacías ni plurales sencillos), así que _"Huevos"_ y _"huevo"_ son el mismo alimento.
 
-Orden de prioridad para un alimento sin marca: **Mis productos** (si el nombre coincide) → **alimentos_cache** → estimación de la IA. Si una estimación guardada no te convence, crea el alimento en modo manual con sus gramos: se guarda en *Mis productos* y tiene prioridad.
+Orden de prioridad para un alimento sin marca: **Mis productos** (si el nombre coincide) → **alimentos_cache** → estimación de la IA. Si una estimación guardada no te convence, crea el alimento en modo manual con sus gramos: se guarda en _Mis productos_ y tiene prioridad.
 
 </details>
 
@@ -310,7 +320,7 @@ Cuando se llega al límite, la app propone escanear el código de barras o meter
 
 <br/>
 
-Buscar *"coca cola"* en una base de datos colaborativa devuelve de todo. El orquestador (`products.ts` + `openfoodfacts.ts`):
+Buscar _"coca cola"_ en una base de datos colaborativa devuelve de todo. El orquestador (`products.ts` + `openfoodfacts.ts`):
 
 1. **Normaliza** el texto (minúsculas, sin tildes ni símbolos).
 2. **Filtra por marca** (coincidencia parcial o por la primera palabra).
@@ -318,7 +328,7 @@ Buscar *"coca cola"* en una base de datos colaborativa devuelve de todo. El orqu
 4. **Puntúa**: +1 por cada palabra de la búsqueda que aparece en el nombre y **−3** por cada variante (`zero`, `light`, `sin azucar`, `desnatad`…) que no coincide entre lo pedido y lo encontrado. Así una Coca-Cola normal nunca se confunde con una Zero.
 5. Se queda con el **mejor candidato** y escala sus valores por 100 g a los gramos reales.
 
-Los productos guardados en *Mis productos* se buscan antes con reglas parecidas: misma marca, sin variantes distintas y al menos el **60 %** de las palabras buscadas en el nombre.
+Los productos guardados en _Mis productos_ se buscan antes con reglas parecidas: misma marca, sin variantes distintas y al menos el **60 %** de las palabras buscadas en el nombre.
 
 </details>
 
@@ -329,17 +339,17 @@ Los productos guardados en *Mis productos* se buscan antes con reglas parecidas:
 
 SQLite con `PRAGMA user_version` para migrar sin perder datos:
 
-| Versión | Cambio |
-|:-:|---|
-| `1` | Tabla `meals` + índice por fecha, modo WAL |
-| `2` | Tabla `settings` (clave/valor: objetivos, ID de dispositivo, aviso inicial) |
-| `3` | Tabla `products_cache` |
-| `4` | Limpieza de la caché tras mejorar el matching |
-| `5` | Tabla `mis_productos` (código de barras `UNIQUE`, valores por 100 g, ración) |
-| `6` | Tabla `water` (agua bebida por día) |
-| `7` | Tabla `meal_items` (desglose de cada comida, para editar los ingredientes) |
-| `8` | Columna `unidad_g` en `meal_items` (contar por unidades) |
-| `9` | Tabla `alimentos_cache` (valores por 100 g de alimentos genéricos ya estimados) |
+| Versión | Cambio                                                                          |
+| :-----: | ------------------------------------------------------------------------------- |
+|   `1`   | Tabla `meals` + índice por fecha, modo WAL                                      |
+|   `2`   | Tabla `settings` (clave/valor: objetivos, ID de dispositivo, aviso inicial)     |
+|   `3`   | Tabla `products_cache`                                                          |
+|   `4`   | Limpieza de la caché tras mejorar el matching                                   |
+|   `5`   | Tabla `mis_productos` (código de barras `UNIQUE`, valores por 100 g, ración)    |
+|   `6`   | Tabla `water` (agua bebida por día)                                             |
+|   `7`   | Tabla `meal_items` (desglose de cada comida, para editar los ingredientes)      |
+|   `8`   | Columna `unidad_g` en `meal_items` (contar por unidades)                        |
+|   `9`   | Tabla `alimentos_cache` (valores por 100 g de alimentos genéricos ya estimados) |
 
 La caché guarda también los **"no encontrados"**, que se reintentan pasados **7 días** para no saturar Open Food Facts.
 
@@ -526,7 +536,7 @@ Todas las rutas son `POST`, reciben JSON y necesitan la cabecera **`X-Device-Id`
 }
 ```
 
-> Los valores son ilustrativos: dependen de lo que estime el modelo. Gemini devuelve solo los valores **por 100 g** (`por_100g`) y el Worker calcula los totales (`kcal`, `proteina`…) multiplicando por los gramos. `unidades` es cuántas piezas son (*"2 huevos"* → 2).
+> Los valores son ilustrativos: dependen de lo que estime el modelo. Gemini devuelve solo los valores **por 100 g** (`por_100g`) y el Worker calcula los totales (`kcal`, `proteina`…) multiplicando por los gramos. `unidades` es cuántas piezas son (_"2 huevos"_ → 2).
 
 ### `POST /etiqueta`
 
@@ -541,27 +551,35 @@ Lee la tabla nutricional de una foto.
 **Response `200`** (valores por 100 g; `nombre` y `marca` vacíos y `racion_g` a `null` si no se ven)
 
 ```json
-{ "kcal": 97, "proteina": 3.6, "carbos": 4.1, "grasa": 7.5, "nombre": "Yogur griego", "marca": "Hacendado", "racion_g": 125 }
+{
+  "kcal": 97,
+  "proteina": 3.6,
+  "carbos": 4.1,
+  "grasa": 7.5,
+  "nombre": "Yogur griego",
+  "marca": "Hacendado",
+  "racion_g": 125
+}
 ```
 
 ### Errores
 
-| Código | `error` | Significado |
-|:-:|---|---|
-| `400` | `json_invalido` | El body no es JSON válido |
-| `400` | `sin_dispositivo` | Falta `X-Device-Id` o no es un UUID |
-| `400` | `texto_vacio` / `texto_largo` | Sin texto o con más de 300 caracteres (`/analizar`) |
-| `400` | `imagen_vacia` / `imagen_invalida` | Sin imagen, base64 incorrecto o tipo no admitido (`/etiqueta`) |
-| `404` | `no_encontrado` | Ruta inexistente |
-| `405` | `metodo_no_permitido` | Solo se acepta `POST` |
-| `413` | `imagen_grande` | Imagen de más de ~1,5 MB en base64 |
-| `422` | `etiqueta_ilegible` | La IA no ha podido leer la tabla con seguridad |
-| `429` | `limite_diario` | El dispositivo ha superado su límite diario (incluye `limite`) |
-| `429` | `servicio_lleno` | Se ha superado el límite global del día |
-| `429` | `cuota` | Cuota de Gemini agotada |
-| `500` | `falta_api_key` / `interno` | Error de configuración o inesperado |
-| `502` | `ia` | Respuesta de la IA inválida |
-| `503` | `saturado` | Gemini saturado tras todos los reintentos |
+| Código | `error`                            | Significado                                                    |
+| :----: | ---------------------------------- | -------------------------------------------------------------- |
+| `400`  | `json_invalido`                    | El body no es JSON válido                                      |
+| `400`  | `sin_dispositivo`                  | Falta `X-Device-Id` o no es un UUID                            |
+| `400`  | `texto_vacio` / `texto_largo`      | Sin texto o con más de 300 caracteres (`/analizar`)            |
+| `400`  | `imagen_vacia` / `imagen_invalida` | Sin imagen, base64 incorrecto o tipo no admitido (`/etiqueta`) |
+| `404`  | `no_encontrado`                    | Ruta inexistente                                               |
+| `405`  | `metodo_no_permitido`              | Solo se acepta `POST`                                          |
+| `413`  | `imagen_grande`                    | Imagen de más de ~1,5 MB en base64                             |
+| `422`  | `etiqueta_ilegible`                | La IA no ha podido leer la tabla con seguridad                 |
+| `429`  | `limite_diario`                    | El dispositivo ha superado su límite diario (incluye `limite`) |
+| `429`  | `servicio_lleno`                   | Se ha superado el límite global del día                        |
+| `429`  | `cuota`                            | Cuota de Gemini agotada                                        |
+| `500`  | `falta_api_key` / `interno`        | Error de configuración o inesperado                            |
+| `502`  | `ia`                               | Respuesta de la IA inválida                                    |
+| `503`  | `saturado`                         | Gemini saturado tras todos los reintentos                      |
 
 ---
 
